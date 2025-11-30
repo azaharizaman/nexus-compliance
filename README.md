@@ -1,274 +1,219 @@
-# Nexus - Framework-Agnostic PHP Packages for ERP Systems
+# Nexus\Compliance
 
-Nexus is a **package-only monorepo** containing 50+ atomic, reusable PHP packages for building Enterprise Resource Planning (ERP) systems. Each package is framework-agnostic, making them usable with Laravel, Symfony, Slim, or any other PHP framework.
+Operational compliance engine for enforcing business rules, SOD (Segregation of Duties), and compliance scheme requirements (ISO 14001, SOX, GDPR, etc.).
 
-## 📖 The Philosophy: "Pure Business Logic, Framework Independent"
+## Overview
 
-The core philosophy of Nexus is **Framework Agnosticism**. Business logic should be portable and reusable across different frameworks and applications.
+The Compliance package provides a framework-agnostic engine for managing compliance schemes and enforcing Segregation of Duties (SOD) rules across business transactions. It is designed to integrate with various ERP modules to ensure regulatory compliance and internal controls.
 
-- **🎯 Pure Business Logic**: Packages contain only business rules and domain logic
-- **🔌 Interface-Driven**: All external dependencies defined as contracts
-- **📦 Atomic & Publishable**: Each package can be published independently to Packagist
-- **🧪 Testable**: Pure PHP logic with mockable dependencies
-- **🌍 Framework-Agnostic**: Works with Laravel, Symfony, or any PHP framework
+## Features
 
-## 🏗️ Architecture
+- **Compliance Scheme Management**: Activate, deactivate, and configure compliance schemes (ISO 14001, SOX, GDPR, HIPAA, PCI_DSS)
+- **SOD Rule Engine**: Define and enforce segregation of duties rules
+- **Violation Tracking**: Log and monitor compliance violations
+- **Configuration Auditing**: Validate required features and settings
+- **Multi-Severity Levels**: Critical, High, Medium, Low
+- **Framework-Agnostic**: Pure PHP with no Laravel dependencies
 
-### 📦 Atomic Packages
-
-All packages in `packages/` are self-contained units of functionality designed to be:
-
-- **Framework-Agnostic:** Pure PHP 8.3+ logic with no framework dependencies
-- **Persistence-Agnostic:** No migrations or models - data access defined via interfaces
-- **Publishable:** Each package can be published independently to Packagist
-- **Contract-Driven:** All external dependencies injected as interfaces
-- **Stateless:** Long-term state externalized via storage interfaces
-
-## 📦 Available Packages (51 packages)
-
-### Core Infrastructure (8 packages)
-- **`Nexus\Tenant`** - Multi-tenancy context and isolation engine
-- **`Nexus\Setting`** - Global and tenant-specific configuration management
-- **`Nexus\Sequencing`** - Auto-numbering with atomic counter management
-- **`Nexus\Period`** - Fiscal period management and transaction validation
-- **`Nexus\AuditLogger`** - Timeline feeds and audit trails
-- **`Nexus\EventStream`** - Event sourcing for critical domains (Finance GL, Inventory)
-- **`Nexus\Uom`** - Unit of measurement management and conversion
-- **`Nexus\Monitoring`** - Observability with telemetry, health checks, alerting, SLO tracking
-
-### Identity & Security (3 packages)
-- **`Nexus\Identity`** - Authentication, RBAC, MFA, session/token management
-- **`Nexus\Crypto`** - Cryptographic operations and key management
-- **`Nexus\Audit`** - Advanced audit capabilities (extends AuditLogger)
-
-### Finance & Accounting (7 packages)
-- **`Nexus\Finance`** - General ledger, journal entries, double-entry bookkeeping
-- **`Nexus\Accounting`** - Financial statements, period close, consolidation
-- **`Nexus\Receivable`** - Customer invoicing, collections, credit control
-- **`Nexus\Payable`** - Vendor bills, payment processing, 3-way matching
-- **`Nexus\CashManagement`** - Bank reconciliation, cash flow forecasting
-- **`Nexus\Budget`** - Budget planning and variance tracking
-- **`Nexus\Assets`** - Fixed asset management, depreciation
-- **`Nexus\Currency`** - Multi-currency management and exchange rates
-
-### Sales & Operations (6 packages)
-- **`Nexus\Sales`** - Quotation-to-order lifecycle, pricing engine
-- **`Nexus\Inventory`** - Stock management with lot/serial tracking
-- **`Nexus\Warehouse`** - Warehouse operations and bin management
-- **`Nexus\Procurement`** - Purchase requisitions, POs, goods receipt
-- **`Nexus\Manufacturing`** - Bill of materials, work orders, MRP
-- **`Nexus\Product`** - Product catalog, pricing, categorization
-
-### Human Resources (3 packages)
-- **`Nexus\Hrm`** - Leave, attendance, performance reviews
-- **`Nexus\Payroll`** - Payroll processing framework
-- **`Nexus\PayrollMysStatutory`** - Malaysian statutory calculations (EPF, SOCSO, PCB)
-
-### Customer & Partner Management (4 packages)
-- **`Nexus\Party`** - Customers, vendors, employees, contacts
-- **`Nexus\Crm`** - Leads, opportunities, sales pipeline
-- **`Nexus\Marketing`** - Campaigns, A/B testing, GDPR compliance
-- **`Nexus\FieldService`** - Work orders, technicians, service contracts
-
-### Integration & Automation (7 packages)
-- **`Nexus\Connector`** - Integration hub with circuit breaker, OAuth
-- **`Nexus\Workflow`** - Process automation, state machines
-- **`Nexus\Notifier`** - Multi-channel notifications (email, SMS, push, in-app)
-- **`Nexus\Scheduler`** - Task scheduling and job management
-- **`Nexus\DataProcessor`** - OCR, ETL interfaces (interface-only package)
-- **`Nexus\Intelligence`** - AI-assisted automation and predictions
-- **`Nexus\Geo`** - Geocoding, geofencing, routing
-- **`Nexus\Routing`** - Route optimization and caching
-
-### Reporting & Data (5 packages)
-- **`Nexus\Reporting`** - Report definition and execution engine
-- **`Nexus\Export`** - Multi-format export (PDF, Excel, CSV, JSON)
-- **`Nexus\Import`** - Data import with validation and transformation
-- **`Nexus\Analytics`** - Business intelligence, predictive models
-- **`Nexus\Document`** - Document management with versioning
-
-### Compliance & Governance (4 packages)
-- **`Nexus\Compliance`** - Process enforcement, operational compliance
-- **`Nexus\Statutory`** - Reporting compliance, statutory filing
-- **`Nexus\Backoffice`** - Company structure, offices, departments
-- **`Nexus\OrgStructure`** - Organizational hierarchy management
-
-### Support & Utilities (3 packages)
-- **`Nexus\Storage`** - File storage abstraction layer
-- **`Nexus\ProjectManagement`** - Projects, tasks, timesheets, milestones
-- **`Nexus\FeatureFlags`** - Feature flag management
-
-## 🛠️ Getting Started
-
-### Prerequisites
-- PHP 8.3+
-- Composer
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url> nexus
-   cd nexus
-   ```
-
-2. **Install Dependencies:**
-   ```bash
-   composer install
-   ```
-
-3. **Explore Packages:**
-   ```bash
-   # Browse available packages
-   ls packages/
-   
-   # Read package documentation
-   cat packages/Tenant/README.md
-   cat packages/Finance/README.md
-   ```
-
-## 📚 Usage
-
-### Installing a Package
-
-Each package can be installed independently in your PHP application:
+## Installation
 
 ```bash
-# In your Laravel, Symfony, or other PHP application
-composer require nexus/tenant
-composer require nexus/finance
-composer require nexus/receivable
+composer require nexus/compliance
 ```
 
-### Implementing Package Contracts
+## Architecture
 
-Packages define interfaces, your application provides implementations:
+This package follows the Nexus architecture principles:
+
+- **Framework-Agnostic**: No Laravel dependencies in core services
+- **Contract-Driven**: All external dependencies defined via interfaces
+- **Value Objects**: Immutable objects for domain concepts (SeverityLevel)
+- **Repository Pattern**: Persistence abstraction via repository interfaces
+
+### Package Structure
+
+```
+packages/Compliance/
+├── composer.json
+├── LICENSE
+├── README.md
+└── src/
+    ├── Contracts/                    # Interfaces
+    │   ├── ComplianceManagerInterface.php
+    │   ├── ComplianceSchemeInterface.php
+    │   ├── ComplianceSchemeRepositoryInterface.php
+    │   ├── SodManagerInterface.php
+    │   ├── SodRuleInterface.php
+    │   ├── SodRuleRepositoryInterface.php
+    │   ├── SodViolationInterface.php
+    │   └── SodViolationRepositoryInterface.php
+    ├── Services/                     # Business logic
+    │   ├── ComplianceManager.php
+    │   └── SodManager.php
+    ├── ValueObjects/                 # Immutable domain objects
+    │   └── SeverityLevel.php
+    └── Exceptions/                   # Domain exceptions
+        ├── DuplicateRuleException.php
+        ├── InvalidSchemeException.php
+        ├── RuleNotFoundException.php
+        ├── SchemeAlreadyActiveException.php
+        ├── SchemeNotFoundException.php
+        └── SodViolationException.php
+```
+
+## Usage
+
+### Compliance Scheme Management
 
 ```php
-// Package defines the interface
-namespace Nexus\Tenant\Contracts;
+use Nexus\Compliance\Services\ComplianceManager;
 
-interface TenantRepositoryInterface
-{
-    public function findById(string $id): ?TenantInterface;
-    public function save(TenantInterface $tenant): void;
+// Activate a compliance scheme
+$schemeId = $complianceManager->activateScheme(
+    tenantId: 'tenant-123',
+    schemeName: 'ISO14001',
+    configuration: [
+        'audit_frequency' => 'quarterly',
+        'enable_environmental_tracking' => true,
+    ]
+);
+
+// Check if scheme is active
+$isActive = $complianceManager->isSchemeActive('tenant-123', 'ISO14001');
+
+// Get all active schemes
+$activeSchemes = $complianceManager->getActiveSchemes('tenant-123');
+
+// Deactivate a scheme
+$complianceManager->deactivateScheme('tenant-123', 'ISO14001');
+```
+
+### SOD Rule Management
+
+```php
+use Nexus\Compliance\Services\SodManager;
+use Nexus\Compliance\ValueObjects\SeverityLevel;
+
+// Create a SOD rule
+$ruleId = $sodManager->createRule(
+    tenantId: 'tenant-123',
+    ruleName: 'Purchase Order Approval',
+    transactionType: 'purchase_order',
+    severityLevel: SeverityLevel::CRITICAL,
+    creatorRole: 'purchaser',
+    approverRole: 'manager'
+);
+
+// Validate a transaction
+try {
+    $sodManager->validateTransaction(
+        tenantId: 'tenant-123',
+        transactionType: 'purchase_order',
+        creatorId: 'user-001',
+        approverId: 'user-002'
+    );
+} catch (SodViolationException $e) {
+    // Handle violation
+    echo $e->getMessage();
 }
 
-// Your Laravel application implements it
-namespace App\Repositories;
-
-use Nexus\Tenant\Contracts\TenantRepositoryInterface;
-use Nexus\Tenant\Contracts\TenantInterface;
-use App\Models\Tenant;
-
-final class EloquentTenantRepository implements TenantRepositoryInterface
-{
-    public function findById(string $id): ?TenantInterface
-    {
-        return Tenant::find($id);
-    }
-    
-    public function save(TenantInterface $tenant): void
-    {
-        Tenant::updateOrCreate(['id' => $tenant->getId()], [
-            'name' => $tenant->getName(),
-            'status' => $tenant->getStatus()->value,
-        ]);
-    }
-}
-
-// Bind in service provider
-$this->app->bind(
-    TenantRepositoryInterface::class,
-    EloquentTenantRepository::class
+// Get all violations
+$violations = $sodManager->getViolations(
+    tenantId: 'tenant-123',
+    from: new DateTimeImmutable('2025-01-01'),
+    to: new DateTimeImmutable('2025-12-31')
 );
 ```
 
-### Using Package Services
+## Supported Compliance Schemes
+
+- **ISO14001**: Environmental Management System
+- **SOX**: Sarbanes-Oxley Act (financial controls)
+- **GDPR**: General Data Protection Regulation
+- **HIPAA**: Health Insurance Portability and Accountability Act
+- **PCI_DSS**: Payment Card Industry Data Security Standard
+
+## Severity Levels
 
 ```php
-use Nexus\Tenant\Contracts\TenantContextInterface;
-use Nexus\Finance\Contracts\GeneralLedgerManagerInterface;
+use Nexus\Compliance\ValueObjects\SeverityLevel;
 
-class InvoiceController
-{
-    public function __construct(
-        private readonly TenantContextInterface $tenantContext,
-        private readonly GeneralLedgerManagerInterface $glManager
-    ) {}
-    
-    public function store(Request $request)
-    {
-        $tenantId = $this->tenantContext->getCurrentTenantId();
-        
-        // Use package business logic
-        $this->glManager->postJournalEntry($journalEntry);
-    }
-}
+SeverityLevel::CRITICAL;  // Priority: 4, Requires immediate action
+SeverityLevel::HIGH;      // Priority: 3, Requires immediate action
+SeverityLevel::MEDIUM;    // Priority: 2
+SeverityLevel::LOW;       // Priority: 1
 ```
 
-## 🏛️ Architectural Principles
+## Integration with Applications
 
-### 1. Framework Agnosticism
-- No Laravel, Symfony, or framework-specific code in packages
-- Use PSR interfaces (`psr/log`, `psr/http-client`, `psr/cache`)
-- All framework integration happens in consuming applications
+This package defines contracts that must be implemented by the consuming application:
 
-### 2. Contract-Driven Design
-- Packages define needs via interfaces
-- Consuming applications provide implementations
-- Dependency injection for all external dependencies
+1. **Repository Implementations**: Implement all repository interfaces with Eloquent models
+2. **Entity Implementations**: Implement all entity interfaces
+3. **Database Migrations**: Create required tables in application layer
+4. **Service Provider Bindings**: Bind interfaces to implementations in IoC container
 
-### 3. Stateless Design
-- No session state in package classes
-- Long-term state externalized via storage interfaces
-- Horizontally scalable by design
+### Required Tables (Application Layer)
 
-### 4. Modern PHP Standards
-- PHP 8.3+ with strict types
-- Constructor property promotion
-- Readonly properties for dependencies
-- Native enums for fixed value sets
-- Match expressions over switch statements
+```sql
+-- Compliance schemes
+compliance_schemes (id, tenant_id, scheme_name, is_active, activated_at, configuration, created_at, updated_at)
 
-## 📖 Documentation
+-- SOD rules
+sod_rules (id, tenant_id, rule_name, transaction_type, severity_level, creator_role, approver_role, is_active, created_at, updated_at)
 
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Architectural guidelines and rules
-- **[docs/NEXUS_PACKAGES_REFERENCE.md](docs/NEXUS_PACKAGES_REFERENCE.md)** - Complete package capabilities reference
-- **[.github/copilot-instructions.md](.github/copilot-instructions.md)** - Development guidelines
-- **Package READMEs** - Individual package documentation (e.g., `packages/Finance/README.md`)
+-- SOD violations
+sod_violations (id, tenant_id, rule_id, transaction_id, transaction_type, creator_id, approver_id, violated_at, created_at)
+```
 
-## 🤝 Contributing
+## Dependencies
 
-Please refer to [ARCHITECTURE.md](ARCHITECTURE.md) for detailed architectural guidelines.
+- **PHP**: ^8.3
+- **psr/log**: ^3.0 (for logging interface)
 
-### Key Rules:
-1. **Packages must be framework-agnostic** - No Laravel, Symfony, or framework-specific code
-2. **Packages define persistence needs via Contracts** - No migrations or models in packages
-3. **All dependencies must be interfaces** - Use dependency injection
-4. **Modern PHP 8.3+ standards** - Use latest language features
-5. **Consult NEXUS_PACKAGES_REFERENCE.md** - Avoid reimplementing existing functionality
+## Development
 
-### Creating a New Package
+### Running Tests
 
-1. Create `packages/NewPackage/` directory
-2. Run `composer init` (require `"php": "^8.3"`)
-3. Define PSR-4 autoloader: `"Nexus\\NewPackage\\": "src/"`
-4. Create `src/Contracts/`, `src/Services/`, `src/Exceptions/`
-5. Write comprehensive `README.md` with usage examples
-6. Add MIT `LICENSE` file
-7. Update root `composer.json` repositories array
+```bash
+composer test
+```
 
-## 📄 License
+### Code Style
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This package follows PSR-12 coding standards.
 
-## 🔗 Links
+## License
 
-- **Package Reference Guide**: [docs/NEXUS_PACKAGES_REFERENCE.md](docs/NEXUS_PACKAGES_REFERENCE.md)
-- **Architecture Documentation**: [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Implementation Summaries**: `docs/*_IMPLEMENTATION_SUMMARY.md`
+MIT License. See [LICENSE](LICENSE) file for details.
 
----
+## Contributing
 
-**Nexus** - Building the future of modular ERP systems with framework-agnostic PHP packages.
+Contributions are welcome! Please follow the Nexus architecture principles:
+
+1. Keep the package framework-agnostic
+2. Define all dependencies via interfaces
+3. Use immutable Value Objects for domain concepts
+4. Place all business logic in services
+5. No database access or migrations in this package
+
+## Documentation
+
+Comprehensive documentation is available in the `docs/` directory:
+
+- **[Getting Started Guide](docs/getting-started.md)** - Quick start guide with basic setup
+- **[API Reference](docs/api-reference.md)** - Complete API documentation for all interfaces and services
+- **[Integration Guide](docs/integration-guide.md)** - Laravel and Symfony integration examples
+- **[Basic Usage Examples](docs/examples/basic-usage.php)** - Simple use cases
+- **[Advanced Usage Examples](docs/examples/advanced-usage.php)** - Complex scenarios
+
+### Additional Resources
+
+- **[Requirements](REQUIREMENTS.md)** - Detailed requirements traceability (62 requirements)
+- **[Implementation Summary](IMPLEMENTATION_SUMMARY.md)** - Implementation progress and design decisions
+- **[Test Suite Summary](TEST_SUITE_SUMMARY.md)** - Test coverage and testing strategy
+- **[Valuation Matrix](VALUATION_MATRIX.md)** - Package valuation and ROI analysis
+
+## Support
+
+For issues, questions, or contributions, please refer to the main Nexus monorepo documentation.
